@@ -22,6 +22,7 @@ const projectsData = [
     description: "Web + desktop + offline mobile SaaS. Multi-tenant backend with Row-Level Security isolating each company's data, covering projects, procurement & stock, labour payroll, site cash and client billing — with a Next.js web app, an Electron desktop app for Windows & macOS, and an offline-first React Native (Expo) mobile app using encrypted SQLite and background sync.",
     tech: ["Node.js", "Express", "TypeScript", "PostgreSQL", "Prisma", "Next.js", "Redux Toolkit", "React Native (Expo)", "Electron", "SQLite", "Swagger"],
     image: constructionSaas,
+    scrollPreview: 3,
   },
   {
     id: 102,
