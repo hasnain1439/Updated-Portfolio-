@@ -4,6 +4,7 @@ import { ThemeProvider } from "../../context/ThemeContext";
 import Navbar from "../../components/common/Navbar";
 import HeroSection from "../../components/sections/HeroSection";
 import TechMarquee from "../../components/common/TechMarquee";
+import ShowcaseSelector from "../../components/ShowcaseSelector";
 import AboutSection from "../../components/sections/AboutSection";
 import SkillsSection from "../../components/sections/SkillsSection";
 import Experience from "../../components/sections/Experience";
@@ -20,6 +21,7 @@ export default function Portfolio() {
         <main className="flex-grow">
           <HeroSection />
             <TechMarquee />
+          <ShowcaseSelector />
           <AboutSection />
           <SkillsSection />
           <Experience />
