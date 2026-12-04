@@ -5,11 +5,14 @@ import { FiGithub, FiArrowUpRight, FiLock, FiMousePointer } from "react-icons/fi
 import lmsImg from "../../assets/projectsImg/lms.webp";
 import cryptoImg from "../../assets/projectsImg/crypto.webp";
 import shoesWeb from "../../assets/projectsImg/shoesWeb.webp";
-import clearQuick from "../../assets/projectsImg/clearQuick.webp";
 import constructionSaas from "../../assets/projectsImg/constructionSaas.webp";
 import programmingBridge from "../../assets/projectsImg/programmingBridge.webp";
 import applyReach from "../../assets/projectsImg/applyReach.webp";
 import erpPos from "../../assets/projectsImg/erpPos.webp";
+import sigmagraft from "../../assets/projectsImg/sigmagraft.webp";
+import orez from "../../assets/projectsImg/orez.webp";
+import teckwrap from "../../assets/projectsImg/teckwrap.webp";
+import officegear from "../../assets/projectsImg/officegear.webp";
 
 const projectsData = [
   {
@@ -45,7 +48,48 @@ const projectsData = [
     description: "Official web presence for a software agency offering web, mobile, and AI development — modular reusable components, dark/light themes, lead-generation pipelines, and Node.js/Express endpoints for secure inquiry handling.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express"],
     image: programmingBridge,
+    liveLink: "https://www.programmingbridge.org/",
     scrollPreview: 9,
+  },
+  {
+    id: 201,
+    category: "bigcommerce",
+    title: "TeckWrap UAE – Vinyl Wrap & PPF Store",
+    description: "BigCommerce storefront for a global vinyl-wrap and paint-protection-film brand's UAE launch — wrap collections browsable by finish and colour, featured products, sample ordering, an approved-installer finder, installer network sign-up and training bookings.",
+    tech: ["BigCommerce", "Stencil Theme", "Handlebars", "JavaScript", "SCSS", "Responsive UI"],
+    image: teckwrap,
+    scrollPreview: 16,
+    liveLink: "https://teckwrapuae.ae/",
+  },
+  {
+    id: 202,
+    category: "bigcommerce",
+    title: "OREZ UAE – Architectural Films",
+    description: "BigCommerce store for a premium architectural surface-film supplier in the UAE — product collections, sample requests, domestic and commercial project enquiries, an installer partner programme and best-seller carousels.",
+    tech: ["BigCommerce", "Stencil Theme", "Handlebars", "JavaScript", "SCSS", "Responsive UI"],
+    image: orez,
+    scrollPreview: 16,
+    liveLink: "https://orez.ae/",
+  },
+  {
+    id: 203,
+    category: "bigcommerce",
+    title: "SigmaGraft – Dental Biomaterials Shop",
+    description: "BigCommerce shop for a US dental biomaterials company — allograft, xenograft, bone-collagen, membrane and suture catalogues, category navigation, a hero carousel with special offers, and a 'Practice in Surgery' case-study slider.",
+    tech: ["BigCommerce", "Stencil Theme", "Handlebars", "JavaScript", "SCSS", "Responsive UI"],
+    image: sigmagraft,
+    scrollPreview: 3,
+    liveLink: "https://shop.sigmagraft.com/",
+  },
+  {
+    id: 204,
+    category: "bigcommerce",
+    title: "OfficeGear – Office Supplies Store",
+    description: "BigCommerce store for a South African office-equipment supplier with 50,000+ products — mega category menu, 4-step bulk 'add to quote' flow, deal-of-the-week and best-seller carousels, and branded-merchandise sections.",
+    tech: ["BigCommerce", "Stencil Theme", "Handlebars", "JavaScript", "SCSS", "Responsive UI"],
+    image: officegear,
+    scrollPreview: 8,
+    liveLink: "https://officegear.co.za/",
   },
   {
     id: 105,
@@ -86,16 +130,6 @@ const projectsData = [
     liveLink: "https://shoes-web-five.vercel.app/",
     repoLink: "https://github.com/hasnain1439/shoes-web.git",
   },
-  {
-    id: 5,
-    category: "personal",
-    title: "Clear Quick Landing Page",
-    description: "Professional business web presence for cleaning services, featuring interactive service tiers, testimonial showcases, and booking contact forms.",
-    tech: ["React", "Tailwind CSS", "Responsive Design"],
-    image: clearQuick,
-    liveLink: "https://quick-start-omega.vercel.app/",
-    repoLink: "https://github.com/hasnain1439/quick_start.git",
-  },
 ];
 
 export default function Projects() {
@@ -104,6 +138,7 @@ export default function Projects() {
   const categories = [
     { id: "all", label: "All Projects" },
     { id: "professional", label: "SaaS & Enterprise" },
+    { id: "bigcommerce", label: "BigCommerce Stores" },
     { id: "personal", label: "Personal Projects" },
   ];
 
@@ -152,7 +187,7 @@ export default function Projects() {
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence>
             {filteredProjects.map((project, index) => {
-              const isClient = project.category === "professional";
+              const isClient = project.category !== "personal";
               const visibleTech = project.tech.slice(0, 5);
               const extraTech = project.tech.length - visibleTech.length;
               return (
@@ -211,7 +246,7 @@ export default function Projects() {
                   {/* Body */}
                   <div className="p-5 sm:p-6 flex flex-col flex-1">
                     <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500 dark:text-neutral-400">
-                      {isClient ? "Client project" : "Personal project"}
+                      {project.category === "bigcommerce" ? "Client project · BigCommerce" : isClient ? "Client project" : "Personal project"}
                     </p>
                     <h3 className="mt-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
                       {project.title}
