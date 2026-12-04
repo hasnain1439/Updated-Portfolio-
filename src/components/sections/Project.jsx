@@ -118,6 +118,7 @@ const projectsData = [
     description: "Real-time cryptocurrency analytics tracker displaying live pricing charts, market capitalization, trending tokens, and coin detail views via CoinGecko API.",
     tech: ["React", "Context API", "Chart.js", "Axios", "Material UI"],
     image: cryptoImg,
+    scrollPreview: 6,
     liveLink: "https://cryptohunter.cc.cd/",
     repoLink: "https://github.com/hasnain1439/crypto-app.git",
   },
