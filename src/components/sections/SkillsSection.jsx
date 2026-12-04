@@ -22,7 +22,11 @@ import {
   SiBootstrap,
   SiHtml5,
   SiCss3,
+  SiGithubcopilot,
+  SiClaude,
+  SiOpenai,
 } from "react-icons/si";
+import { FiTerminal, FiCode } from "react-icons/fi";
 import SectionTitle from "../common/SectionTitle";
 import SkillCard from "../common/SkillCard";
 
@@ -34,6 +38,7 @@ export default function SkillsSection() {
     { id: "frontend", label: "Frontend & Mobile" },
     { id: "backend", label: "Backend & Database" },
     { id: "tools", label: "Tools & Workflow" },
+    { id: "ai", label: "AI Tools" },
   ];
 
   const allSkills = [
@@ -177,9 +182,49 @@ export default function SkillsSection() {
       iconBg: "bg-primary/10 dark:bg-white/5",
       level: "Proficient",
     },
+    {
+      id: 15,
+      category: "ai",
+      skill: "GitHub Copilot",
+      description: "In-editor code suggestions while writing components, API routes and boilerplate — accepted only after review.",
+      icon: SiGithubcopilot,
+      tools: ["Code completion"],
+    },
+    {
+      id: 16,
+      category: "ai",
+      skill: "Cursor",
+      description: "AI-first code editor for writing and refactoring features across files, with every change reviewed before it ships.",
+      icon: FiCode,
+      tools: ["Writing code", "Refactoring"],
+    },
+    {
+      id: 17,
+      category: "ai",
+      skill: "Claude Code",
+      description: "Terminal-based coding agent for multi-file changes, refactors and code reviews on real projects.",
+      icon: FiTerminal,
+      tools: ["Multi-file changes", "Code review"],
+    },
+    {
+      id: 18,
+      category: "ai",
+      skill: "ChatGPT",
+      description: "Debugging errors, reviewing code and drafting technical documentation faster.",
+      icon: SiOpenai,
+      tools: ["Debugging", "Docs"],
+    },
+    {
+      id: 19,
+      category: "ai",
+      skill: "Claude",
+      description: "UI design exploration, SEO (meta tags, Open Graph, structured data), code review and documentation.",
+      icon: SiClaude,
+      tools: ["UI design", "SEO", "Code review"],
+    },
   ];
 
-  const categoryLabel = { frontend: "Frontend", backend: "Backend", tools: "Tooling" };
+  const categoryLabel = { frontend: "Frontend", backend: "Backend", tools: "Tooling", ai: "AI" };
 
   const filteredSkills =
     activeCategory === "all"
@@ -254,6 +299,7 @@ export default function SkillsSection() {
                   description={item.description}
                   icon={item.icon}
                   category={categoryLabel[item.category]}
+                  tools={item.tools}
                 />
               </motion.div>
             ))}
