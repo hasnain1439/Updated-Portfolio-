@@ -244,17 +244,17 @@ export default function ContactSection() {
                   </>
                 );
                 return (
-                  <li key={row.label} className="flex flex-1 items-stretch">
+                  <li key={row.label} className={`group flex flex-1 items-stretch transition-colors ${row.href ? "hover:bg-slate-50 dark:hover:bg-neutral-900" : ""}`}>
                     {row.href ? (
                       <a
                         href={row.href}
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group flex flex-1 items-center gap-4 px-5 py-4 min-w-0 hover:bg-slate-50 dark:hover:bg-neutral-900 transition-colors"
+                        className="flex flex-1 items-center gap-4 px-5 py-4 min-w-0"
                       >
                         {content}
                       </a>
                     ) : (
-                      <div className="group flex flex-1 items-center gap-4 px-5 py-4 min-w-0">{content}</div>
+                      <div className="flex flex-1 items-center gap-4 px-5 py-4 min-w-0">{content}</div>
                     )}
                     {row.copy && (
                       <button
