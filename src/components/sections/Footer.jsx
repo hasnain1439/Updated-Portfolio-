@@ -6,6 +6,7 @@ import { MdOutlineMailOutline } from "react-icons/md";
 import { FiArrowUp } from "react-icons/fi";
 import IconWrapper from "../common/IconWrapper";
 import Logo from "../common/Logo";
+import RevealText from "../common/RevealText";
 import { gmailComposeUrl } from "../../utils/email";
 
 export default function Footer() {
@@ -121,7 +122,7 @@ export default function Footer() {
           aria-hidden="true"
           className="select-none w-full text-center whitespace-nowrap font-heading font-semibold tracking-tighter leading-none text-[13vw] lg:text-[10rem] text-neutral-800/60 -mb-2"
         >
-          Hasnain Iqbal
+          <RevealText text="Hasnain Iqbal" by="letter" stagger={0.04} />
         </p>
 
         {/* Bottom Bar */}

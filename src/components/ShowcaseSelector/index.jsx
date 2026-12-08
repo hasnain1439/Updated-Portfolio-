@@ -3,19 +3,24 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import SectionTitle from "../common/SectionTitle";
 import OptionList from "./OptionList";
 import PreviewCard from "./PreviewCard";
-import { showcaseOptions } from "../../data/showcaseOptions";
+import { showcaseTabs } from "../../data/showcaseOptions";
 
 // Idle time before the options start rotating on their own, and between steps.
 const ROTATE_MS = 5000;
 
-// "What brings you here?" chooser: options on the left, live preview on the right.
-export default function ShowcaseSelector({ options = showcaseOptions }) {
+// "What brings you here?" chooser: pick a category, then a project on the left;
+// its preview shows on the right. Rotation stays inside the chosen category.
+export default function ShowcaseSelector({ tabs = showcaseTabs }) {
   const idPrefix = useId();
   const reduceMotion = useReducedMotion();
   const rootRef = useRef(null);
   const inView = useInView(rootRef, { amount: 0.4 });
 
+  const [tabIndex, setTabIndex] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const { options } = tabs[tabIndex];
+  // Tallest list, so switching category doesn't move the desktop layout.
+  const maxOptions = Math.max(...tabs.map((t) => t.options.length));
   // Bumped on every change so the rotation timer (and its progress dash) restarts.
   const [cycle, setCycle] = useState(0);
   const [hovering, setHovering] = useState(false);
@@ -36,6 +41,11 @@ export default function ShowcaseSelector({ options = showcaseOptions }) {
     setActiveIndex(index);
     setCycle((c) => c + 1);
   }, []);
+
+  const selectTab = (index) => {
+    setTabIndex(index);
+    select(0);
+  };
 
   const open = useCallback(
     (index) => {
@@ -101,13 +111,33 @@ export default function ShowcaseSelector({ options = showcaseOptions }) {
             </span>
           </div>
 
-          <OptionList
-            options={options}
-            activeIndex={activeIndex}
-            onSelect={select}
-            onOpen={open}
-            idPrefix={idPrefix}
-          />
+          <div role="group" aria-label="Project category" className="mb-5 flex flex-wrap gap-2">
+            {tabs.map((tab, index) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={index === tabIndex}
+                onClick={() => selectTab(index)}
+                className={`px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+                  index === tabIndex
+                    ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white"
+                    : "bg-transparent text-slate-600 dark:text-neutral-400 border-slate-200 dark:border-neutral-800 hover:border-slate-400 dark:hover:border-neutral-600 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="md:min-h-[var(--list-h)]" style={{ "--list-h": `${maxOptions * 3.75}rem` }}>
+            <OptionList
+              options={options}
+              activeIndex={activeIndex}
+              onSelect={select}
+              onOpen={open}
+              idPrefix={idPrefix}
+            />
+          </div>
         </div>
 
         {/* Right: preview card with glow, caption and tags */}

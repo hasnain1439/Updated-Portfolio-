@@ -1,0 +1,22 @@
+// Official brand colours. A brand missing here has a black logo (white in dark mode).
+export const brandColors = {
+  react: "#61DAFB",
+  typescript: "#3178C6",
+  javascript: "#F7DF1E",
+  nodejs: "#5FA04E",
+  graphql: "#E10098",
+  postgresql: "#4169E1",
+  mongodb: "#47A248",
+  redux: "#764ABC",
+  tailwind: "#06B6D4",
+  bootstrap: "#7952B3",
+  electron: "#47848F",
+  git: "#F05032",
+  postman: "#FF6C37",
+  axios: "#5A29E4",
+  formik: "#2563EB",
+  zod: "#3E67B1",
+  swagger: "#85EA2D",
+  claude: "#D97757",
+  claudecode: "#D97757",
+};

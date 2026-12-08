@@ -50,7 +50,7 @@ const projectsData = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express"],
     image: programmingBridge,
     liveLink: "https://www.programmingbridge.org/",
-    scrollPreview: 9,
+    scrollPreview: 14,
   },
   {
     id: 201,

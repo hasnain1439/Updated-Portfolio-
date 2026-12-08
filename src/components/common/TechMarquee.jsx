@@ -1,33 +1,23 @@
 import React from "react";
-import { FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
-import {
-  SiNextdotjs,
-  SiTypescript,
-  SiExpress,
-  SiPostgresql,
-  SiMongodb,
-  SiPrisma,
-  SiRedux,
-  SiTailwindcss,
-  SiElectron,
-  SiJavascript,
-} from "react-icons/si";
+import BrandIcon from "./BrandIcon";
 
 const STACK = [
-  { name: "React", icon: FaReact },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "React Native", icon: FaReact },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "Node.js", icon: FaNodeJs },
-  { name: "Express", icon: SiExpress },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "MongoDB", icon: SiMongodb },
-  { name: "Prisma", icon: SiPrisma },
-  { name: "Redux Toolkit", icon: SiRedux },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "Electron", icon: SiElectron },
-  { name: "Git", icon: FaGitAlt },
+  { name: "React", brand: "react" },
+  { name: "Next.js", brand: "nextjs" },
+  { name: "React Native", brand: "react" },
+  { name: "TypeScript", brand: "typescript" },
+  { name: "JavaScript", brand: "javascript" },
+  { name: "Node.js", brand: "nodejs" },
+  { name: "Express", brand: "express" },
+  { name: "GraphQL", brand: "graphql" },
+  { name: "PostgreSQL", brand: "postgresql" },
+  { name: "MongoDB", brand: "mongodb" },
+  { name: "Prisma", brand: "prisma" },
+  { name: "Redux Toolkit", brand: "redux" },
+  { name: "Tailwind CSS", brand: "tailwind" },
+  { name: "Electron", brand: "electron" },
+  { name: "Git", brand: "git" },
+  { name: "Vercel", brand: "vercel" },
 ];
 
 // Slow, infinite strip of the stack (list rendered twice for a seamless loop).
@@ -49,7 +39,7 @@ export default function TechMarquee() {
                 aria-hidden={i >= STACK.length}
                 className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap"
               >
-                <t.icon className="text-base" />
+                <BrandIcon brand={t.brand} className="text-lg" />
                 {t.name}
               </li>
             ))}
