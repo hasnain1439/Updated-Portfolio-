@@ -2,6 +2,7 @@ import React from "react";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "../../context/ThemeContext";
 import Navbar from "../../components/common/Navbar";
+import ScrollProgress from "../../components/common/ScrollProgress";
 import HeroSection from "../../components/sections/HeroSection";
 import TechMarquee from "../../components/common/TechMarquee";
 import ShowcaseSelector from "../../components/ShowcaseSelector";
@@ -17,6 +18,7 @@ export default function Portfolio() {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen bg-light-bg dark:bg-dark text-light-text dark:text-dark-text transition-colors duration-300 flex flex-col">
+          <ScrollProgress />
           <Navbar />
         <main className="flex-grow">
           <HeroSection />

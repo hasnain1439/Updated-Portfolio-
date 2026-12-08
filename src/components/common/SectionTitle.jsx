@@ -1,4 +1,5 @@
 import React from "react";
+import RevealText from "./RevealText";
 
 // Left-aligned editorial heading: mono eyebrow, large tight title, optional lead text.
 export default function SectionTitle({ title, subtitle, description, center = false }) {
@@ -10,7 +11,7 @@ export default function SectionTitle({ title, subtitle, description, center = fa
         </span>
       )}
       <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold font-heading text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-        {title}
+        <RevealText text={title} />
       </h2>
       {description && (
         <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-neutral-400 leading-relaxed">
